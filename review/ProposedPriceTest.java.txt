@@ -1,0 +1,23 @@
+// Zestaw do krytycznej oceny, nie jest automatycznie uruchamiany.
+// Dodaj wartościowy przypadek do własnych testów po ewentualnej korekcie.
+// Jeśli masz już równoważny test, wskaż go w notatkach zamiast kopiować.
+package put.io.testing;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class ProposedPriceTest {
+    private final AudiobookPriceCalculator calculator = new AudiobookPriceCalculator();
+
+    @Test void silverAtThreshold() {
+        assertEquals(4500, calculator.calculate(5000, LoyaltyLevel.SILVER, false));
+    }
+
+    @Test void goldGetsDiscount() {
+        assertTrue(calculator.calculate(6000, LoyaltyLevel.GOLD, false) < 6000);
+    }
+
+    @Test void subscriberPaysNothing() {
+        assertEquals(0, calculator.calculate(6000, LoyaltyLevel.GOLD, true));
+    }
+}
